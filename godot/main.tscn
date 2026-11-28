@@ -69,6 +69,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.029289484, 0)
 collision_layer = 16
 fishing_ray = NodePath("../Camera3D/RayCast3D")
 
+[node name="Skeleton3D" parent="Player2/Model/Spino-swim-anim/rig/global_move/joints" parent_id_path=PackedInt32Array(1369565701, 60396927) index="0" unique_id=296219281]
+bones/0/position = Vector3(-0.06716184, -9.729939, -28.59801)
+bones/0/rotation = Quaternion(-0.7032731, 0.07881683, 0.70270044, -0.073532216)
+bones/13/position = Vector3(-0.8794353, -9.030634, 0.0007063127)
+bones/13/rotation = Quaternion(-0.008890425, -0.008516897, -0.7451774, 0.6667527)
+bones/14/rotation = Quaternion(-2.1550015e-05, -0.00052421045, -0.041063208, 0.9991565)
+bones/15/position = Vector3(8.034518, -2.1283229e-06, -1.2807555)
+bones/15/rotation = Quaternion(-0.00972683, 0.13951246, 0.0688678, 0.9877747)
+bones/28/rotation = Quaternion(-0.0028507016, -0.052108128, -0.013011986, 0.9985527)
+bones/29/rotation = Quaternion(0.0008435851, -0.054550342, 0.015439423, 0.9983914)
+bones/30/rotation = Quaternion(-0.00508754, -0.041732345, -0.12030142, 0.99184686)
+bones/32/position = Vector3(0.6535707, -2.911716, -0.00010768224)
+bones/32/rotation = Quaternion(-0.70710146, 0.0027568287, -0.0027567896, 0.7071014)
+bones/52/position = Vector3(-1.3787302, 8.249055, -0.12921488)
+bones/52/rotation = Quaternion(0.73654896, 0.67565536, -0.021949142, 0.022444194)
+bones/53/rotation = Quaternion(-0.0028232222, 0.058238108, 0.0483382, 0.9971278)
+bones/54/rotation = Quaternion(0.010805759, 0.10731788, -0.014153262, 0.9940653)
+bones/55/rotation = Quaternion(-0.00085789175, 0.116590954, 0.007307691, 0.99315274)
+bones/56/rotation = Quaternion(0.00048307213, 0.015744686, -0.03066329, 0.9994057)
+
 [node name="IKHeadRotationPivot" parent="Player2/Model" parent_id_path=PackedInt32Array(1369565701, 1177248948) index="5" unique_id=370335595 node_paths=PackedStringArray("game_camera")]
 game_camera = NodePath("../../../Camera3D")
 
