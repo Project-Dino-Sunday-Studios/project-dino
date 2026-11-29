@@ -219,27 +219,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.272005, -0.029289484, -4.60
 collision_layer = 16
 fishing_ray = NodePath("../Camera3D/RayCast3D")
 
-[node name="Skeleton3D" parent="Player2/Model/Spino-swim-anim/rig/global_move/joints" parent_id_path=PackedInt32Array(1369565701, 60396927) index="0" unique_id=296219281]
-bones/0/position = Vector3(-1.1230625, -9.663998, -28.612469)
-bones/0/rotation = Quaternion(-0.7063932, 0.120287344, 0.69680053, -0.031760555)
-bones/13/position = Vector3(-0.87943816, -9.029923, 0.011810415)
-bones/13/rotation = Quaternion(-0.050518118, -0.05455745, -0.7432215, 0.6649009)
-bones/14/rotation = Quaternion(0.0032313715, 0.07862641, -0.040935863, 0.9960581)
-bones/15/position = Vector3(8.034517, -2.5706588e-06, 0.9031769)
-bones/15/rotation = Quaternion(0.0065943105, -0.09458257, 0.06923802, 0.9930845)
-bones/28/rotation = Quaternion(-0.0018440585, 0.016875666, -0.019149052, 0.99967253)
-bones/29/rotation = Quaternion(0.0011807405, -0.07635244, 0.015417293, 0.996961)
-bones/30/rotation = Quaternion(0.015049657, 0.1285212, -0.11537728, 0.9848573)
-bones/32/position = Vector3(0.6535685, -2.911779, -9.469595e-05)
-bones/32/rotation = Quaternion(-0.70707476, 0.0067386613, -0.0067386236, 0.7070746)
-bones/52/position = Vector3(-1.3787316, 8.119171, -2.1606984)
-bones/52/rotation = Quaternion(0.73150414, 0.67077386, -0.08542486, 0.08756033)
-bones/53/rotation = Quaternion(0.002219839, -0.045790985, 0.04836967, 0.99777687)
-bones/54/rotation = Quaternion(0.009570276, 0.0097401235, -0.0133078545, 0.99981827)
-bones/55/rotation = Quaternion(0.0009461653, -0.12858956, 0.007296792, 0.9916706)
-bones/56/rotation = Quaternion(0.0045419256, 0.14803451, -0.030328881, 0.9885067)
+[node name="SpringBoneCollisionCapsule3D" parent="Player2/Model/characterposeswim/Group/DeformationSystem/Skeleton3D/SpringBoneSimulator3D" parent_id_path=PackedInt32Array(1369565701, 455285611) index="0" unique_id=328061147]
+transform = Transform3D(0.31226727, -0.30261126, 0.90050894, -0.8581033, 0.31686956, 0.40404513, -0.4076122, -0.8988996, -0.16072363, -12.759979, 17.555695, -21.141764)
 
-[node name="IKHeadRotationPivot" parent="Player2/Model" parent_id_path=PackedInt32Array(1369565701, 1177248948) index="5" unique_id=370335595 node_paths=PackedStringArray("game_camera")]
+[node name="SpringBoneCollisionCapsule3D2" parent="Player2/Model/characterposeswim/Group/DeformationSystem/Skeleton3D/SpringBoneSimulator3D" parent_id_path=PackedInt32Array(1369565701, 455285611) index="1" unique_id=755077485]
+transform = Transform3D(0.48956108, -0.17559981, 0.85410476, -0.8719517, -0.0924324, 0.48078722, -0.0054790354, -0.98011297, -0.19836581, -12.523895, 17.16491, -13.283295)
+
+[node name="Skeleton3D" parent="Player2/Model/Spino-swim-anim/rig/global_move/joints" parent_id_path=PackedInt32Array(1369565701, 60396927) index="0" unique_id=296219281]
+bones/0/position = Vector3(0.2454997, -9.7277155, -28.598495)
+bones/0/rotation = Quaternion(-0.7018787, 0.0665088, 0.70397204, -0.08582691)
+bones/13/position = Vector3(-0.8794396, -9.03061, -0.0025817128)
+bones/13/rotation = Quaternion(0.01312116, 0.013782055, -0.74510294, 0.666678)
+bones/14/rotation = Quaternion(0.00035944677, 0.008746204, -0.041061625, 0.9991183)
+bones/15/position = Vector3(8.034518, -2.2980248e-06, 1.3094673)
+bones/15/rotation = Quaternion(0.009235483, -0.13246505, 0.06893541, 0.9887445)
+bones/28/rotation = Quaternion(-0.0017359492, 0.0296992, -0.014598933, 0.99945086)
+bones/29/rotation = Quaternion(-0.0007038329, 0.04551377, 0.015446411, 0.9988441)
+bones/30/rotation = Quaternion(0.0045800586, 0.037306104, -0.12134144, 0.991899)
+bones/32/position = Vector3(0.6535657, -2.9118826, -7.4347976e-05)
+bones/32/rotation = Quaternion(-0.70710474, 0.0017557663, -0.001755725, 0.70710456)
+bones/52/position = Vector3(-1.3787327, 8.244674, 0.47232544)
+bones/52/rotation = Quaternion(0.736626, 0.6755922, 0.022933694, -0.020771416)
+bones/53/rotation = Quaternion(0.0029230495, -0.06029686, 0.04833229, 0.99700546)
+bones/54/rotation = Quaternion(0.008032693, -0.102847725, -0.012175539, 0.9945902)
+bones/55/rotation = Quaternion(0.00091760105, -0.124707595, 0.0073004365, 0.9921662)
+bones/56/rotation = Quaternion(-0.00011708189, -0.0038160703, -0.030666873, 0.99952245)
+
+[node name="IKHeadRotationPivot" parent="Player2/Model" parent_id_path=PackedInt32Array(1369565701, 1177248948) index="6" unique_id=370335595 node_paths=PackedStringArray("game_camera")]
 game_camera = NodePath("../../../Camera3D")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2072668047]
@@ -308,6 +314,7 @@ transform = Transform3D(-0.6767311, 0, 0.73623025, 0, 1, 0, -0.73623025, 0, -0.6
 character_name = "Dodo Farmer"
 character_sprite = ExtResource("7_1vg5q")
 background_sprite = ExtResource("8_cd0ni")
+interaction_type = 1
 
 [node name="Npc2" parent="." unique_id=525867179 instance=ExtResource("6_u3nf3")]
 transform = Transform3D(-0.98948836, 0, 0.14461282, 0, 1, 0, -0.14461282, 0, -0.98948836, 43.40251, 0.021566868, 27.536278)

@@ -19,6 +19,7 @@ enum FishType {
 @onready var collision: CollisionPolygon2D = $CollisionPolygon2D
 
 var can_drag: bool = false #if you are able to drag fish
+var can_place: bool = false #if you can drop the fish
 var is_dragging: bool = false #State of dragging fish
 var drag_offset: Vector2 = Vector2.ZERO #Fish center position - mouse position
 var landing_pending: bool = false #Recording collision with another object
@@ -28,6 +29,7 @@ var footprint: Array[Vector2i] = [Vector2i.ZERO]
 var fish_texture: Texture2D
 var pending_turns := 0 #For rotation
 
+var return_location : Vector2
 
 func _ready() -> void:
 	gravity_scale = 0.0 #Set gravity to 0
@@ -192,10 +194,17 @@ func _input(event: InputEvent) -> void:
 	else:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_released():
 			print("Fish released")
+			if (can_place):
+				return_fish_to_center()
+				return
 			global_position = drag_offset + get_global_mouse_position() #Update mouse position
 			is_dragging = false
 			start_fall() #Unlock the fish movement
 
+func return_fish_to_center():
+	global_position = return_location
+	is_dragging = false
+	pass
 
 #Get the fish's occupied cell (dimension of a fish)
 func get_footprint_bounds(_footprint: Array[Vector2i]) -> Vector2i:
@@ -256,4 +265,9 @@ func release_inventory_cells() -> bool:
 func _on_body_entered(body: Node) -> void:
 	if not freeze:
 		if body.name == "InventoryFloor" or body is Fish:
+			print("hit floor")
 			landing_pending = true
+	if body.name == "PlacementArea" or body is Fish:
+			print("can place now!")
+			can_place = true
+	

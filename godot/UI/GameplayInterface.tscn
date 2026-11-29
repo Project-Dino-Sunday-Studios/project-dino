@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cutyhoopc3854"]
 
 [ext_resource type="Script" uid="uid://2miyf2amagsb" path="res://UI/main-interface.gd" id="1_8xht5"]
-[ext_resource type="Texture2D" uid="uid://bvotcq7sf2d3u" path="res://icon.webp" id="2_pdwi4"]
+[ext_resource type="Texture2D" uid="uid://bdqfxiotqxf8e" path="res://Assets/UI/docking ui 2.png" id="2_pdwi4"]
 
 [node name="GameplayInterface" type="CanvasLayer" unique_id=1194949549 node_paths=PackedStringArray("interaction_popup")]
 script = ExtResource("1_8xht5")
@@ -17,13 +17,19 @@ grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 1
 
-[node name="CanInteractPopup" type="TextureRect" parent="InteractContainer" unique_id=317208116]
+[node name="VBoxContainer" type="VBoxContainer" parent="InteractContainer" unique_id=1024337940]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -100)
-texture = ExtResource("2_pdwi4")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="InteractContainer" unique_id=66466217]
+[node name="CanInteractPopup" type="TextureRect" parent="InteractContainer/VBoxContainer" unique_id=317208116]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+texture = ExtResource("2_pdwi4")
+expand_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="InteractContainer/VBoxContainer" unique_id=66466217]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24

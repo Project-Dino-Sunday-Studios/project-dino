@@ -4,7 +4,7 @@ extends Control
 
 ##Script for manage inventory
 
-@onready var inventory_grid: InventoryGrid = $VBoxContainer/HBoxContainer/InventoryZone/InventoryGrid
+@onready var inventory_grid: InventoryGrid = $VBoxContainer/HBoxContainer/VBoxContainer/InventoryZone/InventoryGrid
 const FISH_SCENE := preload("res://Scenes/fish.tscn")
 
 #function that plays when you successfully catch a fish
@@ -23,6 +23,7 @@ func _complete_arrangement():
 func _ready() -> void:
 	Events.catch_fish.connect(_catched_a_fish)
 	Events.end_arranging_inventory.connect(_complete_arrangement)
+	$TextureRect.modulate.a = 0.7
 	hide()
 	pass
 
@@ -67,6 +68,7 @@ func spawn_fish(type: Fish.FishType) -> void:
 	fish.inventory_grid = inventory_grid
 	add_child(fish)
 	_show_fish_visual(fish)
+	fish.return_location = $VBoxContainer/HBoxContainer/RearrageZone.get_global_rect().get_center()
 	#fish.global_position = $VBoxContainer/HBoxContainer/RearrageZone.get_global_rect().get_center()
 
 func _show_fish_visual(fish: Fish):

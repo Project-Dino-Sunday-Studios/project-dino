@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bg4x7dbhic0v3" path="res://Scripts/inventory_grid.gd" id="1_wdn4f"]
 [ext_resource type="Script" uid="uid://40mj56ad71gi" path="res://Scripts/inventory.gd" id="1_yxepq"]
+[ext_resource type="Texture2D" uid="uid://cm3r84gd6jggy" path="res://Assets/UI/Dialogue/fish_box_base.png" id="2_0n8tc"]
+[ext_resource type="Texture2D" uid="uid://bsr35xre27cs0" path="res://Assets/UI/Dialogue/fish_inventory_border.png" id="3_yxepq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jdlq"]
+bg_color = Color(0.37, 1, 0.63250005, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qurq7"]
 size = Vector2(900, 20)
@@ -15,6 +20,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_yxepq")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1317541310]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0n8tc")
+expand_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=109453506]
 layout_mode = 1
@@ -43,20 +60,31 @@ custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-color = Color(0.5996094, 0.5949249, 0.5949249, 0.33333334)
+color = Color(0.6, 0.59400004, 0.59400004, 0)
 
 [node name="MarginMiddle" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1730631940]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="InventoryZone" type="ColorRect" parent="VBoxContainer/HBoxContainer" unique_id=505255161]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=2076109378]
+custom_minimum_size = Vector2(0, 900)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PlaceableZone" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=41603814]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4jdlq")
+
+[node name="InventoryZone" type="ColorRect" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=505255161]
 custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 2
-color = Color(0.27330017, 0.26757813, 1, 1)
+color = Color(0.26999998, 0.26999998, 1, 0.7529412)
 
-[node name="InventoryGrid" type="Control" parent="VBoxContainer/HBoxContainer/InventoryZone" unique_id=1396134397]
+[node name="InventoryGrid" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer/InventoryZone" unique_id=1396134397]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,6 +93,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wdn4f")
 cell_size = 160
+
+[node name="Panel" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/InventoryZone" unique_id=742918270]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yxepq")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginRight" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1330134981]
 layout_mode = 2
@@ -76,12 +119,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="InventoryFloor" type="StaticBody2D" parent="." unique_id=668594617]
-position = Vector2(1411, 951)
+position = Vector2(1411, 998)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InventoryFloor" unique_id=1045577263]
 shape = SubResource("RectangleShape2D_qurq7")
 
 [node name="TransparencyBackground" type="Panel" parent="." unique_id=1818865756]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,4 +133,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[connection signal="resized" from="VBoxContainer/HBoxContainer/InventoryZone/InventoryGrid" to="VBoxContainer/HBoxContainer/InventoryZone/InventoryGrid" method="_on_resized"]
+[connection signal="resized" from="VBoxContainer/HBoxContainer/VBoxContainer/InventoryZone/InventoryGrid" to="VBoxContainer/HBoxContainer/VBoxContainer/InventoryZone/InventoryGrid" method="_on_resized"]

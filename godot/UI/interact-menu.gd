@@ -6,12 +6,24 @@ extends CanvasLayer
 @export var character_sprite : Sprite2D
 @export var background : TextureRect
 
+@export var shop_menu : Control
+@export var quest_menu : Control
+
 @export var animator : AnimationPlayer
 
 func _setup_interaction(npc : NPC.NPCData):
 	name_object.text = npc.name
 	character_sprite.texture = npc.sprite
 	#background.texture = npc.background_sprite
+	match npc.type:
+		NPC.NPC_type.SHOP: #enable shop UI
+			shop_menu.show()
+			quest_menu.hide()
+			pass
+		NPC.NPC_type.QUEST: #enable quest UI
+			shop_menu.hide()
+			quest_menu.show()
+			pass
 	pass
 	
 func _ready() -> void:

@@ -247,12 +247,14 @@ _data = {
 &"open": SubResource("Animation_gnfoq")
 }
 
-[node name="InteractionMenu" type="CanvasLayer" unique_id=2017595401 node_paths=PackedStringArray("leave_button", "name_object", "character_sprite", "background", "animator")]
+[node name="InteractionMenu" type="CanvasLayer" unique_id=2017595401 node_paths=PackedStringArray("leave_button", "name_object", "character_sprite", "background", "shop_menu", "quest_menu", "animator")]
 script = ExtResource("1_t12xj")
 leave_button = NodePath("LeaveButton")
 name_object = NodePath("DialogueBox/NamePanel/Name")
 character_sprite = NodePath("ChefRender")
 background = NodePath("Background")
+shop_menu = NodePath("MenuBox/Shop")
+quest_menu = NodePath("MenuBox/Quest")
 animator = NodePath("AnimationPlayer")
 
 [node name="Background" type="TextureRect" parent="." unique_id=972349466]
@@ -281,22 +283,27 @@ offset_bottom = 520.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="InventoryBox" type="Panel" parent="MenuBox" unique_id=1297521221]
+[node name="Shop" type="Control" parent="MenuBox" unique_id=780403557]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InventoryBox" type="Panel" parent="MenuBox/Shop" unique_id=1297521221]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -457.5
-offset_top = -347.0
-offset_right = 67.5
-offset_bottom = 384.0
+offset_left = -29.001099
+offset_top = 153.0
+offset_right = 495.9989
+offset_bottom = 884.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3c61y")
 
-[node name="GridContainer" type="GridContainer" parent="MenuBox/InventoryBox" unique_id=10062285]
+[node name="GridContainer" type="GridContainer" parent="MenuBox/Shop/InventoryBox" unique_id=10062285]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -311,87 +318,87 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 4
 
-[node name="Panel" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1821671901]
+[node name="Panel" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1821671901]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel2" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1710145211]
+[node name="Panel2" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1710145211]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel3" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1098314375]
+[node name="Panel3" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1098314375]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel4" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1271350380]
+[node name="Panel4" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1271350380]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel5" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=378821652]
+[node name="Panel5" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=378821652]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel6" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1016854111]
+[node name="Panel6" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1016854111]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel7" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1879289759]
+[node name="Panel7" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1879289759]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel8" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=383745723]
+[node name="Panel8" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=383745723]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel9" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=215723602]
+[node name="Panel9" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=215723602]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel10" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1570611565]
+[node name="Panel10" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1570611565]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel11" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=103821956]
+[node name="Panel11" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=103821956]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel12" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=848169535]
+[node name="Panel12" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=848169535]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel13" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=491736225]
+[node name="Panel13" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=491736225]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel14" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1243098812]
+[node name="Panel14" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1243098812]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel15" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1870508240]
+[node name="Panel15" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1870508240]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel16" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=11823475]
+[node name="Panel16" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=11823475]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel17" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=381247580]
+[node name="Panel17" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=381247580]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel18" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1868216143]
+[node name="Panel18" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1868216143]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel19" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=1838052532]
+[node name="Panel19" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=1838052532]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel20" type="Panel" parent="MenuBox/InventoryBox/GridContainer" unique_id=365119082]
+[node name="Panel20" type="Panel" parent="MenuBox/Shop/InventoryBox/GridContainer" unique_id=365119082]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MenuBox/InventoryBox" unique_id=422095136]
+[node name="RichTextLabel" type="RichTextLabel" parent="MenuBox/Shop/InventoryBox" unique_id=422095136]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -402,22 +409,22 @@ theme_override_font_sizes/normal_font_size = 60
 text = "INVENTORY"
 horizontal_alignment = 1
 
-[node name="SellArea" type="Panel" parent="MenuBox" unique_id=182459734]
+[node name="SellArea" type="Panel" parent="MenuBox/Shop" unique_id=182459734]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 95.5
-offset_top = -229.0
-offset_right = 403.5
-offset_bottom = 221.0
+offset_left = 523.9989
+offset_top = 271.0
+offset_right = 831.9989
+offset_bottom = 721.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4jdlq")
 
-[node name="GridContainer" type="GridContainer" parent="MenuBox/SellArea" unique_id=316575593]
+[node name="GridContainer" type="GridContainer" parent="MenuBox/Shop/SellArea" unique_id=316575593]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -432,31 +439,31 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 2
 
-[node name="Panel" type="Panel" parent="MenuBox/SellArea/GridContainer" unique_id=74465486]
+[node name="Panel" type="Panel" parent="MenuBox/Shop/SellArea/GridContainer" unique_id=74465486]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel2" type="Panel" parent="MenuBox/SellArea/GridContainer" unique_id=1373392352]
+[node name="Panel2" type="Panel" parent="MenuBox/Shop/SellArea/GridContainer" unique_id=1373392352]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel3" type="Panel" parent="MenuBox/SellArea/GridContainer" unique_id=1726448758]
+[node name="Panel3" type="Panel" parent="MenuBox/Shop/SellArea/GridContainer" unique_id=1726448758]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel4" type="Panel" parent="MenuBox/SellArea/GridContainer" unique_id=140100382]
+[node name="Panel4" type="Panel" parent="MenuBox/Shop/SellArea/GridContainer" unique_id=140100382]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel5" type="Panel" parent="MenuBox/SellArea/GridContainer" unique_id=38358688]
+[node name="Panel5" type="Panel" parent="MenuBox/Shop/SellArea/GridContainer" unique_id=38358688]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="Panel6" type="Panel" parent="MenuBox/SellArea/GridContainer" unique_id=1149145352]
+[node name="Panel6" type="Panel" parent="MenuBox/Shop/SellArea/GridContainer" unique_id=1149145352]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MenuBox/SellArea" unique_id=1372936939]
+[node name="RichTextLabel" type="RichTextLabel" parent="MenuBox/Shop/SellArea" unique_id=1372936939]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -464,6 +471,61 @@ offset_bottom = 43.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 20
 text = "drag here to sell your catch"
+horizontal_alignment = 1
+
+[node name="Quest" type="Control" parent="MenuBox" unique_id=1232857478]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InventoryBox" type="Panel" parent="MenuBox/Quest" unique_id=1852706260]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -29.001099
+offset_top = 153.0
+offset_right = 797.0
+offset_bottom = 884.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3c61y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuBox/Quest/InventoryBox" unique_id=906517474]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MenuBox/Quest/InventoryBox/VBoxContainer" unique_id=1387074164]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 60
+text = "QUEST"
+horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MenuBox/Quest/InventoryBox/VBoxContainer" unique_id=1102087741]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 45
+text = "COLLECT DODOS:"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MenuBox/Quest/InventoryBox/VBoxContainer" unique_id=1686956262]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 30
+text = "my dodos are gone :( please go collect my dodos and return them to me"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="MenuBox/Quest/InventoryBox/VBoxContainer" unique_id=488865317]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 30
+text = "collected dodos: 0/5"
 horizontal_alignment = 1
 
 [node name="ChefRender" type="Sprite2D" parent="." unique_id=2026043513]
@@ -483,7 +545,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -892.0
 offset_top = 211.0
-offset_right = -41.98474
+offset_right = -41.984863
 offset_bottom = 510.99182
 grow_horizontal = 0
 grow_vertical = 2
@@ -593,5 +655,6 @@ text = "Leave"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1628927131]
 libraries/ = SubResource("AnimationLibrary_rsmka")
+autoplay = &"open"
 
 [connection signal="pressed" from="LeaveButton" to="." method="_on_leave_button_pressed"]
