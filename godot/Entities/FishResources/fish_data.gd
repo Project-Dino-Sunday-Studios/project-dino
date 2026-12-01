@@ -20,3 +20,6 @@ extends Resource
 ## The maximum angle by which a fish's fight direction will be rotated.[br]
 ## Initial direction is the vector towards the player, which is then rotated away from the player.
 @export var max_fight_angle: float
+
+## If the player tries to fish a fish under this distance, it swims this far away before fishing starts.
+@export var minimum_fishing_distance: float = -1
