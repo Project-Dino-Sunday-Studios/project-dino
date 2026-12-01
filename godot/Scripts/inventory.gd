@@ -6,6 +6,7 @@ extends Control
 
 @onready var inventory_grid: InventoryGrid = $VBoxContainer/HBoxContainer/VBoxContainer/InventoryZone/InventoryGrid
 const FISH_SCENE := preload("res://Scenes/fish.tscn")
+var current_fish
 
 #function that plays when you successfully catch a fish
 func _catched_a_fish(fish : Fish.FishType):
@@ -23,8 +24,20 @@ func _complete_arrangement():
 func _ready() -> void:
 	Events.catch_fish.connect(_catched_a_fish)
 	Events.end_arranging_inventory.connect(_complete_arrangement)
+	Events.clear_inventory.connect(clear_inventory)
 	$TextureRect.modulate.a = 0.7
 	hide()
+	pass
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("inventory"):
+		if visible:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			hide()
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			show()
+		pass
 	pass
 
 #Debug Input
@@ -68,6 +81,7 @@ func spawn_fish(type: Fish.FishType) -> void:
 	fish.inventory_grid = inventory_grid
 	add_child(fish)
 	_show_fish_visual(fish)
+	current_fish = fish
 	fish.return_location = $VBoxContainer/HBoxContainer/RearrageZone.get_global_rect().get_center()
 	#fish.global_position = $VBoxContainer/HBoxContainer/RearrageZone.get_global_rect().get_center()
 
@@ -89,3 +103,30 @@ func _show_fish_visual(fish: Fish):
 	await fish_tween.finished
 	fish.can_drag = true
 	pass
+	
+
+func clear_inventory():
+	var i = inventory_grid
+
+	i.gridData.initialize_grid(i.grid_cell_quantity_calc())
+	i.queue_redraw()
+	for c in get_children():
+		if c is Fish:
+			if c.placed:
+				c.queue_free()
+	print("clearijng inventory")
+	pass
+
+func _on_button_pressed() -> void:
+	Events.clear_inventory.emit()
+
+func _on_static_body_2d_mouse_entered() -> void:
+	print("mouse entered")
+	if current_fish != null:
+		current_fish.can_place = true
+
+func _on_static_body_2d_mouse_exited() -> void:
+	print("mouse exit")
+	if current_fish != null:
+		current_fish.can_place = false
+	pass # Replace with function body.

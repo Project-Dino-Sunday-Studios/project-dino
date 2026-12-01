@@ -6,6 +6,7 @@ enum FishState {
 	FISHING,
 	FAIL
 }
+signal fish_remove
 
 @export var fish_mesh: MeshInstance3D
 @export var reel_collision: CollisionShape3D
@@ -162,6 +163,7 @@ func activate_fishing(player: CharacterBody3D, player_max_stamina: float, reel_s
 
 
 func end_fishing() -> void:
+	fish_remove.emit()
 	if current_state != FishState.FAIL:
 		Global.current_player_state = Global.PlayerState.ARRANGE_INVENTORY
 		var fish_type := Fish.FishType.values().pick_random() as Fish.FishType

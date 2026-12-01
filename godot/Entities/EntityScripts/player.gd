@@ -82,7 +82,10 @@ func _handle_fishing() -> void:
 	if not fishing_ray:
 		push_error("Fishing Ray is not assigned in the Player scene!")
 		return
-	if fishing_ray.is_colliding() and fishing_ray.get_collider() is EnvironmentFish:
+		
+	fishing_ray.force_raycast_update()
+	
+	if fishing_ray.is_colliding() and (fishing_ray.get_collider()) is EnvironmentFish:
 		var current_fish: EnvironmentFish = fishing_ray.get_collider()
 		if Input.is_action_just_pressed("fish"):
 			current_fish.activate_fishing(self, max_stamina, reel_strength, boost_power, boost_stamina, manual_boost_cost)

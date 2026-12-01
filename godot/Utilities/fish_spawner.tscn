@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ctb5tobln27fs"]
+
+[ext_resource type="Script" uid="uid://y8c5wmqkdg30" path="res://Utilities/fish_spawner.gd" id="1_d5e3i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxtoc"]
+size = Vector3(16.018127, 1, 12.648315)
+
+[node name="FishSpawner" type="Node3D" unique_id=1190359177 node_paths=PackedStringArray("timer", "collider", "area")]
+script = ExtResource("1_d5e3i")
+timer = NodePath("Timer")
+collider = NodePath("Area3D/CollisionShape3D")
+area = NodePath("Area3D")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=747551051]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=504709742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0, 0)
+shape = SubResource("BoxShape3D_oxtoc")
+debug_color = Color(0, 0.6, 0.7, 0.42)
+
+[node name="Timer" type="Timer" parent="." unique_id=192259535]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

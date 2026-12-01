@@ -86,6 +86,8 @@ func _draw() -> void:
 				gridData.CellState.OCCUPIED:
 					var rect2 : Rect2 = Rect2(get_cell_position(cell) ,Vector2(cell_size, cell_size)) #Square red
 					draw_rect(rect2, Color.RED)
+				gridData.CellState.EMPTY:
+					pass
 	
 	drawing_grid()
 

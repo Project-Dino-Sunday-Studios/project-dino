@@ -23,6 +23,7 @@ var can_place: bool = false #if you can drop the fish
 var is_dragging: bool = false #State of dragging fish
 var drag_offset: Vector2 = Vector2.ZERO #Fish center position - mouse position
 var landing_pending: bool = false #Recording collision with another object
+var placed: bool = false
 
 var occupied_cells: Array[Vector2i] = []
 var footprint: Array[Vector2i] = [Vector2i.ZERO]
@@ -194,7 +195,7 @@ func _input(event: InputEvent) -> void:
 	else:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_released():
 			print("Fish released")
-			if (can_place):
+			if (!can_place):
 				return_fish_to_center()
 				return
 			global_position = drag_offset + get_global_mouse_position() #Update mouse position
@@ -267,7 +268,5 @@ func _on_body_entered(body: Node) -> void:
 		if body.name == "InventoryFloor" or body is Fish:
 			print("hit floor")
 			landing_pending = true
-	if body.name == "PlacementArea" or body is Fish:
-			print("can place now!")
-			can_place = true
+			placed = true
 	

@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://dhrple4a8lyce" path="res://Model/Environment/spinomountain_spino mountain_low_DefaultMaterial_BaseColor.png" id="15_rtufm"]
 [ext_resource type="Texture2D" uid="uid://dclx2rn4fp3n3" path="res://Model/Environment/spinomountain_spino mountain_low_DefaultMaterial_Roughness.png" id="16_n2xa8"]
 [ext_resource type="Texture2D" uid="uid://cqi4g0dbdvhdv" path="res://Model/Environment/spinomountain_spino mountain_low_DefaultMaterial_Normal.png" id="17_o7f57"]
+[ext_resource type="Script" uid="uid://y8c5wmqkdg30" path="res://Utilities/fish_spawner.gd" id="23_44q20"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rtufm"]
 panorama = ExtResource("1_5lt7j")
@@ -201,6 +202,9 @@ data = PackedVector3Array(36.044, 28.2741, -2.9018998, 36.684498, 30.3645, -3.06
 
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_3c61y"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxtoc"]
+size = Vector3(16.018127, 1, 12.648315)
+
 [node name="Explore" type="Node3D" unique_id=319776061]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1200258929]
@@ -215,44 +219,51 @@ camera_attributes = SubResource("CameraAttributesPractical_4jdlq")
 compositor = SubResource("Compositor_3c61y")
 
 [node name="Player2" parent="." unique_id=1369565701 node_paths=PackedStringArray("fishing_ray") instance=ExtResource("1_fh8pw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.272005, -0.029289484, -4.607647)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.272003, -0.029289484, 42.392353)
 collision_layer = 16
 fishing_ray = NodePath("../Camera3D/RayCast3D")
 
+[node name="CollisionShape3D" parent="Player2" index="0" unique_id=1426608886]
+debug_color = Color(0, 0.6, 0.7, 0.42)
+
 [node name="SpringBoneCollisionCapsule3D" parent="Player2/Model/characterposeswim/Group/DeformationSystem/Skeleton3D/SpringBoneSimulator3D" parent_id_path=PackedInt32Array(1369565701, 455285611) index="0" unique_id=328061147]
-transform = Transform3D(0.31226727, -0.30261126, 0.90050894, -0.8581033, 0.31686956, 0.40404513, -0.4076122, -0.8988996, -0.16072363, -12.759979, 17.555695, -21.141764)
+transform = Transform3D(0.31226727, -0.30261126, 0.90050894, -0.8581033, 0.31686956, 0.40404513, -0.4076122, -0.8988996, -0.16072363, -12.759888, 17.555664, -21.141764)
 
 [node name="SpringBoneCollisionCapsule3D2" parent="Player2/Model/characterposeswim/Group/DeformationSystem/Skeleton3D/SpringBoneSimulator3D" parent_id_path=PackedInt32Array(1369565701, 455285611) index="1" unique_id=755077485]
-transform = Transform3D(0.48956108, -0.17559981, 0.85410476, -0.8719517, -0.0924324, 0.48078722, -0.0054790354, -0.98011297, -0.19836581, -12.523895, 17.16491, -13.283295)
+transform = Transform3D(0.48956108, -0.17559981, 0.85410476, -0.8719517, -0.0924324, 0.48078722, -0.0054790354, -0.98011297, -0.19836581, -12.523926, 17.164917, -13.283295)
 
 [node name="Skeleton3D" parent="Player2/Model/Spino-swim-anim/rig/global_move/joints" parent_id_path=PackedInt32Array(1369565701, 60396927) index="0" unique_id=296219281]
-bones/0/position = Vector3(0.2454997, -9.7277155, -28.598495)
-bones/0/rotation = Quaternion(-0.7018787, 0.0665088, 0.70397204, -0.08582691)
-bones/13/position = Vector3(-0.8794396, -9.03061, -0.0025817128)
-bones/13/rotation = Quaternion(0.01312116, 0.013782055, -0.74510294, 0.666678)
-bones/14/rotation = Quaternion(0.00035944677, 0.008746204, -0.041061625, 0.9991183)
-bones/15/position = Vector3(8.034518, -2.2980248e-06, 1.3094673)
-bones/15/rotation = Quaternion(0.009235483, -0.13246505, 0.06893541, 0.9887445)
-bones/28/rotation = Quaternion(-0.0017359492, 0.0296992, -0.014598933, 0.99945086)
-bones/29/rotation = Quaternion(-0.0007038329, 0.04551377, 0.015446411, 0.9988441)
-bones/30/rotation = Quaternion(0.0045800586, 0.037306104, -0.12134144, 0.991899)
-bones/32/position = Vector3(0.6535657, -2.9118826, -7.4347976e-05)
-bones/32/rotation = Quaternion(-0.70710474, 0.0017557663, -0.001755725, 0.70710456)
-bones/52/position = Vector3(-1.3787327, 8.244674, 0.47232544)
-bones/52/rotation = Quaternion(0.736626, 0.6755922, 0.022933694, -0.020771416)
-bones/53/rotation = Quaternion(0.0029230495, -0.06029686, 0.04833229, 0.99700546)
-bones/54/rotation = Quaternion(0.008032693, -0.102847725, -0.012175539, 0.9945902)
-bones/55/rotation = Quaternion(0.00091760105, -0.124707595, 0.0073004365, 0.9921662)
-bones/56/rotation = Quaternion(-0.00011708189, -0.0038160703, -0.030666873, 0.99952245)
+bones/0/position = Vector3(1.352058, -9.633417, -28.619175)
+bones/0/rotation = Quaternion(-0.69518673, 0.022622766, 0.7067448, -0.12928824)
+bones/13/position = Vector3(-0.87943494, -9.029594, -0.014218514)
+bones/13/rotation = Quaternion(0.062740274, 0.067409515, -0.7421552, 0.66387147)
+bones/14/rotation = Quaternion(-0.0027643, -0.067261346, -0.040970057, 0.99689007)
+bones/15/position = Vector3(8.034518, 8.3935197e-07, 0.39574182)
+bones/15/rotation = Quaternion(0.0025364642, -0.03638065, 0.06950506, 0.99691486)
+bones/28/rotation = Quaternion(-0.0021739672, 0.00081479223, -0.0043362766, 0.99998796)
+bones/29/rotation = Quaternion(-0.0021738268, 0.14057091, 0.015308856, 0.9899498)
+bones/30/rotation = Quaternion(-0.010266089, -0.092762224, -0.109563634, 0.9895886)
+bones/32/position = Vector3(0.653586, -2.911223, -0.00020586023)
+bones/32/rotation = Quaternion(-0.7069886, 0.012932911, -0.01293287, 0.7069885)
+bones/52/position = Vector3(-1.3787297, 8.058938, 2.6012714)
+bones/52/rotation = Quaternion(0.7291815, 0.66792905, 0.10616417, -0.104375854)
+bones/53/rotation = Quaternion(0.0005443009, -0.01122758, 0.048417524, 0.9987639)
+bones/54/rotation = Quaternion(0.0077393115, -0.12337632, -0.01195085, 0.99225783)
+bones/55/rotation = Quaternion(-5.5174365e-05, 0.007497647, 0.0073576765, 0.9999448)
+bones/56/rotation = Quaternion(-0.0042702877, -0.13918114, -0.030368332, 0.989792)
 
 [node name="IKHeadRotationPivot" parent="Player2/Model" parent_id_path=PackedInt32Array(1369565701, 1177248948) index="6" unique_id=370335595 node_paths=PackedStringArray("game_camera")]
 game_camera = NodePath("../../../Camera3D")
+
+[node name="FishCatcherCollision" parent="Player2/FishCatcher" parent_id_path=PackedInt32Array(1369565701, 1307468276) index="0" unique_id=586154554]
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2072668047]
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=424144209]
 shape = SubResource("WorldBoundaryShape3D_wnsl6")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1110501818]
 transform = Transform3D(18.707706, 0, 0, 0, 18.707706, 0, 0, 0, 18.707706, -17.467329, -0.14103818, -36.826317)
@@ -286,21 +297,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2, 5.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=429534653]
 shape = SubResource("BoxShape3D_yddjp")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="Fish" parent="." unique_id=1762001001 instance=ExtResource("5_o0wup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -0.38470894, -18.131386)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.38470894, 8.868614)
 
 [node name="Fish2" parent="." unique_id=2110615037 instance=ExtResource("5_o0wup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.627214, -0.16970807, -16.55051)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.372786, -0.16970807, -11.55051)
 
 [node name="Fish3" parent="." unique_id=511261141 instance=ExtResource("5_o0wup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.00301, -0.16970807, 4.6706905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.99699, -0.16970807, -34.329308)
 
 [node name="Fish4" parent="." unique_id=384778642 instance=ExtResource("5_o0wup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.912699, -0.16970807, -8.317902)
-
-[node name="Fish5" parent="." unique_id=166815203 instance=ExtResource("5_o0wup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.74881, -0.16970807, -3.9378033)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.087301, -0.16970807, 15.682098)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=381503828]
 collision_layer = 0
@@ -308,6 +317,7 @@ collision_mask = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=443746452]
 shape = SubResource("SphereShape3D_wnsl6")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="Npc" parent="." unique_id=833796758 instance=ExtResource("6_u3nf3")]
 transform = Transform3D(-0.6767311, 0, 0.73623025, 0, 1, 0, -0.73623025, 0, -0.6767311, -61.12368, 0.40457726, -41.86514)
@@ -326,6 +336,9 @@ background_sprite = ExtResource("10_o0wup")
 transform = Transform3D(12.71, 0, 0, 0, -5.555718e-07, 12.71, 0, -12.71, -5.555718e-07, -16.481491, -5.8710136, -37.794174)
 visible = false
 texture = ExtResource("13_h3i4t")
+
+[node name="Fish5" parent="." unique_id=166815203 instance=ExtResource("5_o0wup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.74881, -0.16970807, 30.062197)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=459309220]
 transform = Transform3D(-19.01354, -0.23225716, 74.42569, 1.1861589, 6.6140904, 2.820002, -112.576645, 0.10891594, -12.540353, 118.68372, -0.48446846, 7.5308456)
@@ -368,6 +381,7 @@ mesh = SubResource("ArrayMesh_2b7dk")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="docks/Area3D" unique_id=1956372480]
 transform = Transform3D(3.0001163, 0, 0, 0, 0, -3.0001163, 0, 3.0001163, 0, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_e64pq")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="islands" type="Node3D" parent="." unique_id=953293137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15.204975, 0)
@@ -381,6 +395,7 @@ mesh = SubResource("ArrayMesh_uktiw")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="islands/Area3D" unique_id=1015450143]
 transform = Transform3D(3.0001163, 0, 0, 0, 0, -3.0001163, 0, 3.0001163, 0, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_hl0l1")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="spinomountain2" type="Node3D" parent="." unique_id=563581006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15.204975, 0)
@@ -394,6 +409,7 @@ mesh = SubResource("ArrayMesh_wpto5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="spinomountain2/Area3D" unique_id=20538973]
 transform = Transform3D(3.0001163, 0, 0, 0, 0, -3.0001163, 0, 3.0001163, 0, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_0h2i7")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="w" type="Node3D" parent="." unique_id=1342450588]
 transform = Transform3D(1, 0, 0, 0, 0.45599186, 0, 0, 0, 1, 61.40889, 0, 6.854866)
@@ -478,6 +494,68 @@ mesh = SubResource("TubeTrailMesh_3c61y")
 [node name="PauseMenu" parent="." unique_id=582052061 instance=ExtResource("12_44q20")]
 
 [node name="Inventory" parent="." unique_id=1801302203 instance=ExtResource("14_adj2x")]
+
+[node name="FishSpawner" type="Node3D" parent="." unique_id=1190359177 node_paths=PackedStringArray("timer", "collider", "area")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.467328, -0.14103818, -27.826317)
+script = ExtResource("23_44q20")
+timer = NodePath("Timer")
+collider = NodePath("Area3D/CollisionShape3D")
+area = NodePath("Area3D")
+fish_spawn_interval = 10.646
+
+[node name="Area3D" type="Area3D" parent="FishSpawner" unique_id=747551051]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishSpawner/Area3D" unique_id=504709742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0, 0)
+shape = SubResource("BoxShape3D_oxtoc")
+debug_color = Color(0, 0.6, 0.7, 0.42)
+
+[node name="Timer" type="Timer" parent="FishSpawner" unique_id=192259535]
+
+[node name="FishSpawner2" type="Node3D" parent="." unique_id=1972976611 node_paths=PackedStringArray("timer", "collider", "area")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.46733, -0.14103818, -52.826317)
+script = ExtResource("23_44q20")
+timer = NodePath("Timer")
+collider = NodePath("Area3D/CollisionShape3D")
+area = NodePath("Area3D")
+fish_spawn_interval = 8.85
+
+[node name="Area3D" type="Area3D" parent="FishSpawner2" unique_id=395700403]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishSpawner2/Area3D" unique_id=1880623416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0, 0)
+shape = SubResource("BoxShape3D_oxtoc")
+debug_color = Color(0, 0.6, 0.7, 0.42)
+
+[node name="Timer" type="Timer" parent="FishSpawner2" unique_id=912756195]
+
+[node name="FishSpawner3" type="Node3D" parent="." unique_id=1702426594 node_paths=PackedStringArray("timer", "collider", "area")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.53267, -0.14103818, 71.17368)
+script = ExtResource("23_44q20")
+timer = NodePath("Timer")
+collider = NodePath("Area3D/CollisionShape3D")
+area = NodePath("Area3D")
+max_fish = 5.0
+fish_spawn_interval = 20.522
+
+[node name="Area3D" type="Area3D" parent="FishSpawner3" unique_id=2122336608]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishSpawner3/Area3D" unique_id=1725842510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, 0, 0)
+shape = SubResource("BoxShape3D_oxtoc")
+debug_color = Color(0, 0.6, 0.7, 0.42)
+
+[node name="Timer" type="Timer" parent="FishSpawner3" unique_id=1734712693]
+
+[connection signal="timeout" from="FishSpawner/Timer" to="FishSpawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="FishSpawner2/Timer" to="FishSpawner2" method="_on_timer_timeout"]
+[connection signal="timeout" from="FishSpawner3/Timer" to="FishSpawner3" method="_on_timer_timeout"]
 
 [editable path="Player2"]
 [editable path="Camera3D/Crosshair"]
