@@ -96,6 +96,19 @@ input_pickable = true
 position = Vector2(401.5, 52.5)
 shape = SubResource("RectangleShape2D_oxtoc")
 
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer/PlaceableZone" unique_id=1407107473]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26
+text = "drag fish here"
+horizontal_alignment = 1
+
 [node name="InventoryZone" type="ColorRect" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=505255161]
 custom_minimum_size = Vector2(800, 0)
 layout_mode = 2

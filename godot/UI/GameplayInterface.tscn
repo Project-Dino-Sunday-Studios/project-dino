@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://2miyf2amagsb" path="res://UI/main-interface.gd" id="1_8xht5"]
 [ext_resource type="Texture2D" uid="uid://bdqfxiotqxf8e" path="res://Assets/UI/docking ui 2.png" id="2_pdwi4"]
+[ext_resource type="Texture2D" uid="uid://b6opx2kjed08m" path="res://Assets/UI/bucket.png" id="3_8q21w"]
+[ext_resource type="Texture2D" uid="uid://bvotcq7sf2d3u" path="res://icon.webp" id="4_1b8kc"]
 
 [node name="GameplayInterface" type="CanvasLayer" unique_id=1194949549 node_paths=PackedStringArray("interaction_popup")]
 script = ExtResource("1_8xht5")
@@ -35,3 +37,46 @@ layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "press 'e' to interact"
 horizontal_alignment = 1
+
+[node name="Icons" type="HBoxContainer" parent="." unique_id=783761866]
+custom_minimum_size = Vector2(0, 80)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="InvIcon" type="VBoxContainer" parent="Icons" unique_id=409646538]
+layout_mode = 2
+
+[node name="ControlKey" type="RichTextLabel" parent="Icons/InvIcon" unique_id=311527901]
+custom_minimum_size = Vector2(0, 46.575)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "TAB
+"
+horizontal_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Icons/InvIcon" unique_id=1429748407]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+texture = ExtResource("3_8q21w")
+stretch_mode = 2
+
+[node name="InvIcon2" type="VBoxContainer" parent="Icons" unique_id=266721661]
+layout_mode = 2
+
+[node name="ControlKey" type="RichTextLabel" parent="Icons/InvIcon2" unique_id=551904740]
+custom_minimum_size = Vector2(0, 46.575)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "RMB"
+horizontal_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Icons/InvIcon2" unique_id=1660580215]
+layout_mode = 2
+size_flags_vertical = 6
+texture = ExtResource("4_1b8kc")
+stretch_mode = 2

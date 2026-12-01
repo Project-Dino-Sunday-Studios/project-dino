@@ -434,7 +434,7 @@ offset_right = 13.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 25
-text = "imagine.. an inventory"
+text = "imagine.. an inventory..."
 
 [node name="SellArea" type="Panel" parent="MenuBox/Shop" unique_id=182459734]
 layout_mode = 1
