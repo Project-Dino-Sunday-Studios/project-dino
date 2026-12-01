@@ -233,24 +233,24 @@ transform = Transform3D(0.31226727, -0.30261126, 0.90050894, -0.8581033, 0.31686
 transform = Transform3D(0.48956108, -0.17559981, 0.85410476, -0.8719517, -0.0924324, 0.48078722, -0.0054790354, -0.98011297, -0.19836581, -12.523926, 17.164917, -13.283295)
 
 [node name="Skeleton3D" parent="Player2/Model/Spino-swim-anim/rig/global_move/joints" parent_id_path=PackedInt32Array(1369565701, 60396927) index="0" unique_id=296219281]
-bones/0/position = Vector3(-1.1539205, -9.660325, -28.613274)
-bones/0/rotation = Quaternion(-0.7064473, 0.12149915, 0.69659024, -0.030531798)
-bones/13/position = Vector3(-0.87943804, -9.029884, 0.0121349385)
-bones/13/rotation = Quaternion(-0.052066416, -0.056200642, -0.743098, 0.66478264)
-bones/14/rotation = Quaternion(0.0032923494, 0.08011013, -0.04093101, 0.9959399)
-bones/15/position = Vector3(8.034518, -2.5690354e-06, 0.86527884)
-bones/15/rotation = Quaternion(0.006328618, -0.09077174, 0.06926282, 0.9934401)
-bones/28/rotation = Quaternion(-0.0018746867, 0.015677819, -0.01870646, 0.99970037)
-bones/29/rotation = Quaternion(0.0012378363, -0.08004447, 0.015412809, 0.99667144)
-bones/30/rotation = Quaternion(0.01512165, 0.12962419, -0.1149165, 0.98476547)
-bones/32/position = Vector3(0.65356916, -2.9117558, -9.929025e-05)
-bones/32/rotation = Quaternion(-0.7070704, 0.007178078, -0.0071780398, 0.70707035)
-bones/52/position = Vector3(-1.3787318, 8.1119375, -2.2200673)
-bones/52/rotation = Quaternion(0.7311356, 0.670415, -0.08834641, 0.09044064)
-bones/53/rotation = Quaternion(0.0021465046, -0.044278238, 0.048372976, 0.9978451)
-bones/54/rotation = Quaternion(0.009633867, 0.014593931, -0.013352897, 0.99975795)
-bones/55/rotation = Quaternion(0.000926657, -0.1259382, 0.007299293, 0.9920109)
-bones/56/rotation = Quaternion(0.0046494836, 0.15154018, -0.030312577, 0.9879753)
+bones/0/position = Vector3(1.4012811, -9.625956, -28.620811)
+bones/0/rotation = Quaternion(-0.69482374, 0.020652976, 0.7068051, -0.13122521)
+bones/13/position = Vector3(-0.87943554, -9.029641, -0.013889729)
+bones/13/rotation = Quaternion(0.06492381, 0.069776006, -0.7419353, 0.66366285)
+bones/14/rotation = Quaternion(-0.003189645, -0.07761087, -0.040939137, 0.9961378)
+bones/15/position = Vector3(8.034517, -2.517381e-06, 0.13426115)
+bones/15/rotation = Quaternion(0.0006407025, -0.009189647, 0.06954837, 0.9975361)
+bones/28/rotation = Quaternion(-0.002219092, -0.0074404175, -0.0055506993, 0.9999545)
+bones/29/rotation = Quaternion(-0.0023151208, 0.14970772, 0.015288143, 0.98860943)
+bones/30/rotation = Quaternion(-0.012542447, -0.11408492, -0.108553976, 0.98744285)
+bones/32/position = Vector3(0.65358263, -2.9113343, -0.00018371704)
+bones/32/rotation = Quaternion(-0.7069743, 0.013685766, -0.013685724, 0.7069744)
+bones/52/position = Vector3(-1.3787284, 8.044243, 2.6959734)
+bones/52/rotation = Quaternion(0.7282979, 0.6670299, 0.11199544, -0.110047154)
+bones/53/rotation = Quaternion(-4.033206e-05, 0.00083228934, 0.048420586, 0.99882674)
+bones/54/rotation = Quaternion(0.007930556, -0.11002642, -0.012097622, 0.9938234)
+bones/55/rotation = Quaternion(-0.00025692818, 0.034917142, 0.0073533943, 0.9993632)
+bones/56/rotation = Quaternion(-0.0047858404, -0.15598449, -0.030291356, 0.98728335)
 
 [node name="IKHeadRotationPivot" parent="Player2/Model" parent_id_path=PackedInt32Array(1369565701, 1177248948) index="6" unique_id=370335595 node_paths=PackedStringArray("game_camera")]
 game_camera = NodePath("../../../Camera3D")
@@ -487,9 +487,9 @@ mesh = SubResource("TubeTrailMesh_c2xpr")
 transform = Transform3D(7.988337, -0.2747156, 7.568009, 0.10599976, 10.099424, 0.6990833, -3.6956782, -0.30413464, 16.378569, -1.2447643, 3.0044384, -0.5670662)
 mesh = SubResource("TubeTrailMesh_3c61y")
 
-[node name="InteractionMenu" parent="." unique_id=2017595401 instance=ExtResource("10_rkjbj")]
-
 [node name="GameplayInterface" parent="." unique_id=1194949549 instance=ExtResource("11_5lt7j")]
+
+[node name="InteractionMenu" parent="." unique_id=2017595401 instance=ExtResource("10_rkjbj")]
 
 [node name="PauseMenu" parent="." unique_id=582052061 instance=ExtResource("12_44q20")]
 
