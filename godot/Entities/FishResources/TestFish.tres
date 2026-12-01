@@ -9,4 +9,5 @@ fight_check_frequency = 0.3
 fight_power = 10.0
 min_fight_angle = 135.0
 max_fight_angle = 215.0
+minimum_fishing_distance = 9.0
 metadata/_custom_type_script = "uid://d0eumi3dt3xik"

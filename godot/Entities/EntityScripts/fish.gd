@@ -27,7 +27,8 @@ var boost_interval: float = 2.5
 var boost_spacing: float = 2.3
 var boost_horizontal_variance: float = 3.5
 var constant_velocity_dampening: float = .7
-var stamina_drain_rate = 20
+var stamina_drain_rate: float = 20.0
+var minimum_fishing_distance: float = -1
 
 ## Player fishing variables
 var max_stamina: float = -1
@@ -57,6 +58,7 @@ func _ready() -> void:
 	
 	fight_timer.timeout.connect(_fight_back)
 	mass = fish_data.mass
+	minimum_fishing_distance = fish_data.minimum_fishing_distance
 
 
 func _physics_process(delta: float) -> void:
@@ -129,32 +131,44 @@ func activate_boost() -> void:
 	current_stamina += boost_stamina
 
 
-func activate_fishing(player: CharacterBody3D, player_max_stamina: float, reel_strength: float, boost_strength: float, boost_stamina_gain: float, manual_boost_cost: float) -> void:
+func activate_fishing(player: CharacterBody3D) -> void:
 	if current_state == FishState.FISHING:
 		return
 	
 	current_state = FishState.FISHING
 	Global.current_player_state = Global.PlayerState.FISH
-	capture_detector.process_mode = Node.PROCESS_MODE_INHERIT
 	fight_timer.wait_time = fish_data.fight_check_frequency
 	fight_timer.start()
 	fishing_UI.visible = true
 	current_player = player
-	max_stamina = player_max_stamina
+	max_stamina = PlayerStats.max_stamina
 	current_stamina = max_stamina
-	boost_power = boost_strength
-	boost_stamina = boost_stamina_gain
-	player_boost_cost = manual_boost_cost
+	boost_power = PlayerStats.boost_power
+	boost_stamina = PlayerStats.boost_stamina
+	player_boost_cost = PlayerStats.manual_boost_cost
 	
 	_set_up_UI()
-	effective_reel_power = reel_strength * 1/mass ## Make effective reel power inversely proportional to fish's mass
+	effective_reel_power = PlayerStats.reel_strength * 1/mass ## Make effective reel power inversely proportional to fish's mass
 	
 	target_position = current_player.global_position - Vector3(0, 0, 0)
 	look_at(target_position)
 	
-	#TODO: Make fish dash away when the player hooks too close to the fish?
+	var distance_to_player: float = global_position.distance_to(player.global_position)
 	
-	var num_boosts: int = int(global_position.distance_to(player.global_position) / boost_interval)
+	if minimum_fishing_distance != -1 and distance_to_player < minimum_fishing_distance:
+		var vector_to_min_location: Vector3 = (minimum_fishing_distance - distance_to_player) * -global_position.direction_to(player.global_position)
+		vector_to_min_location.y = 0.0
+		var min_distance_location: Vector3 = global_position + vector_to_min_location
+		#TODO: Make fish dash away when the player hooks too close to the fish?
+		var tween: Tween = create_tween()
+		tween.tween_property(self, "global_position", min_distance_location, 0.3)
+		await tween.finished
+		
+		distance_to_player = minimum_fishing_distance
+	
+	capture_detector.process_mode = Node.PROCESS_MODE_INHERIT
+	
+	var num_boosts: int = int(distance_to_player / boost_interval)
 	for i in range(1, num_boosts+1):
 		var boost: FishBoost = fish_boost.instantiate()
 		add_child(boost)

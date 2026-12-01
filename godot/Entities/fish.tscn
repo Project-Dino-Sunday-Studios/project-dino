@@ -6,8 +6,8 @@
 [ext_resource type="Resource" uid="uid://bdnvnb1d5jnen" path="res://Entities/FishResources/TestFish.tres" id="3_e7mpc"]
 [ext_resource type="Material" uid="uid://df51g7f5oxhjs" path="res://Shaders/Fish/3Dfish_mat.tres" id="3_jdfaa"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_272bh"]
-size = Vector3(1.454373, 1.2842407, 1.3773241)
+[sub_resource type="SphereShape3D" id="SphereShape3D_e7mpc"]
+radius = 0.65209466
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mgekb"]
 resource_name = "openPBR_shader1"
@@ -68,8 +68,8 @@ stamina_bar = NodePath("FishingUI/StaminaBar")
 fish_data = ExtResource("3_e7mpc")
 
 [node name="ReelCollision" type="CollisionShape3D" parent="." unique_id=1009876208]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016775548, -0.22188163, 0.0020432472)
-shape = SubResource("BoxShape3D_272bh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016775548, -0.5493294, 0.0020432472)
+shape = SubResource("SphereShape3D_e7mpc")
 
 [node name="3Dfish" type="MeshInstance3D" parent="." unique_id=275358364]
 transform = Transform3D(16.615, 0, 0, 0, 16.615, 0, 0, 0, 16.615, 0, 0.12660885, 0)
