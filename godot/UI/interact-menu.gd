@@ -56,3 +56,7 @@ func _on_leave_button_pressed() -> void:
 	hide()
 	_toggle_interact(false)
 	
+
+func _on_button_pressed() -> void:
+	Events.clear_inventory.emit()
+	pass # Replace with function body.

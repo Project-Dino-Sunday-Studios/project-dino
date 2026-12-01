@@ -14,6 +14,9 @@ size = Vector2(801, 107)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qurq7"]
 size = Vector2(900, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jdlq"]
+size = Vector2(2327, 24)
+
 [node name="Inventory" type="Control" unique_id=1801302203]
 layout_mode = 3
 anchors_preset = 15
@@ -163,6 +166,13 @@ offset_right = 0.23999023
 offset_bottom = 0.07998657
 text = "clear inventory"
 metadata/_edit_use_anchors_ = true
+
+[node name="FloorBarrier" type="StaticBody2D" parent="." unique_id=1752599458]
+position = Vector2(776, 1075)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorBarrier" unique_id=204770404]
+position = Vector2(232, 2)
+shape = SubResource("RectangleShape2D_4jdlq")
 
 [connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/VBoxContainer/PlaceableZone/StaticBody2D" to="." method="_on_static_body_2d_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/HBoxContainer/VBoxContainer/PlaceableZone/StaticBody2D" to="." method="_on_static_body_2d_mouse_exited"]
